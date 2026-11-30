@@ -1,19 +1,25 @@
 import SkillCard from "./SkillCard";
 import { skillsData } from "../../data/skills";
+import Reveal from "../motion/Reveal";
+import SectionHeading from "../SectionHeading";
 
 const SkillSection = () => {
     return (
         <section id="skills" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24">
-            <div className="mx-auto mb-14 max-w-2xl text-center">
-                <span className="text-sm font-semibold uppercase tracking-widest text-primary">Expertise</span>
-                <h2 className="mt-3 font-display text-3xl font-bold sm:text-4xl">Skills &amp; Technologies</h2>
-                <p className="mt-4 text-muted-foreground">The tools and technologies I use to bring ideas to life. Hover a skill for details.</p>
-            </div>
+            <SectionHeading
+                eyebrow="Expertise"
+                title="Skills & Technologies"
+                subtitle="The tools and technologies I use to bring ideas to life. Hover a skill for details."
+            />
 
             <div className="grid gap-6 md:grid-cols-3">
 
                 {
-                    skillsData.map((skill, i) => <SkillCard key={i} skill={skill} />)
+                    skillsData.map((skill, i) => (
+                        <Reveal key={i} delay={i * 110} className="h-full">
+                            <SkillCard skill={skill} />
+                        </Reveal>
+                    ))
                 }
 
             </div>

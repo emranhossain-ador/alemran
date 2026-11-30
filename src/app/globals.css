@@ -172,3 +172,211 @@
     linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px);
   background-size: 40px 40px;
 }
+
+/* ==========================================================================
+   Motion & animation system
+   ========================================================================== */
+
+/* --- Keyframes ---------------------------------------------------------- */
+
+@keyframes float-y {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -22px, 0); }
+}
+
+@keyframes float-y-alt {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, 18px, 0) scale(1.06); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.85; }
+}
+
+@keyframes gradient-pan {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes enter-up {
+  from { opacity: 0; transform: translate3d(0, 30px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes enter-left {
+  from { opacity: 0; transform: translate3d(-36px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes enter-right {
+  from { opacity: 0; transform: translate3d(36px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes enter-zoom {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes enter-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scroll-cue {
+  0% { transform: translateY(-10px); opacity: 0; }
+  35% { opacity: 1; }
+  100% { transform: translateY(16px); opacity: 0; }
+}
+
+/* --- Component classes --------------------------------------------------- */
+
+@layer components {
+  /* Scroll reveal (driven by IntersectionObserver in <Reveal />) */
+  .reveal {
+    opacity: 0;
+    transition-property: opacity, transform;
+    transition-duration: var(--reveal-duration, 700ms);
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  .reveal[data-reveal="up"] { transform: translate3d(0, 30px, 0); }
+  .reveal[data-reveal="down"] { transform: translate3d(0, -30px, 0); }
+  .reveal[data-reveal="left"] { transform: translate3d(-36px, 0, 0); }
+  .reveal[data-reveal="right"] { transform: translate3d(36px, 0, 0); }
+  .reveal[data-reveal="zoom"] { transform: scale(0.92); }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  /* Above-the-fold entrance animations (play on load, no JS required) */
+  .enter-up,
+  .enter-left,
+  .enter-right,
+  .enter-zoom,
+  .enter-fade {
+    opacity: 0;
+    animation-duration: 900ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-fill-mode: both;
+  }
+
+  .enter-up { animation-name: enter-up; }
+  .enter-left { animation-name: enter-left; }
+  .enter-right { animation-name: enter-right; }
+  .enter-zoom { animation-name: enter-zoom; }
+  .enter-fade { animation-name: enter-fade; animation-duration: 1200ms; }
+
+  /* Ambient motion */
+  .anim-float { animation: float-y 7s ease-in-out infinite; }
+  .anim-float-alt { animation: float-y-alt 9s ease-in-out infinite; }
+  .anim-glow { animation: glow-pulse 5s ease-in-out infinite; }
+
+  /* Animated gradient text */
+  .text-gradient-pan {
+    background-size: 200% 200%;
+    animation: gradient-pan 8s ease infinite;
+  }
+
+  /* Hero scroll cue */
+  .scroll-cue-dot { animation: scroll-cue 1.9s ease-in-out infinite; }
+
+  /* Button light sweep */
+  .btn-sheen {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .btn-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      100deg,
+      transparent 25%,
+      color-mix(in oklab, currentColor 35%, transparent) 50%,
+      transparent 75%
+    );
+    transform: translateX(-130%);
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-sheen:hover::after {
+    transform: translateX(130%);
+  }
+}
+
+/* --- Polished scrollbars & selection ------------------------------------- */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--primary) 55%, transparent);
+  border: 2px solid var(--background);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+::selection {
+  background: color-mix(in oklab, var(--primary) 35%, transparent);
+  color: var(--foreground);
+}
+
+/* --- Reduced motion ------------------------------------------------------ */
+
+/* If JavaScript never runs, reveal content must not stay hidden. */
+@media (scripting: none) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .enter-up,
+  .enter-left,
+  .enter-right,
+  .enter-zoom,
+  .enter-fade,
+  .anim-float,
+  .anim-float-alt,
+  .anim-glow,
+  .text-gradient-pan,
+  .scroll-cue-dot {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

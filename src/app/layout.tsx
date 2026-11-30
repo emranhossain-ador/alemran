@@ -5,9 +5,9 @@ export const metadata: Metadata = {
   title: "alemran",
   description:
     "I engineer high-performance full-stack applications with a focus on clean architecture, scalable infrastructure, and seamless user experiences.",
-  icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
-  },
+  // Icons come from the file conventions in this directory (no metadata
+  // entry needed): src/app/favicon.ico and src/app/icon.png are picked up
+  // automatically and emitted as <link rel="icon"> tags.
 };
 
 // Same Google Fonts request as the original src/index.css @import.

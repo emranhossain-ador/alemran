@@ -6,6 +6,7 @@ import HeroSection from "../components/portfolio/HeroSection"
 import Navbar from "../components/portfolio/Navbar"
 import ServiceSection from "../components/portfolio/ServiceSection"
 import SkillSection from "../components/portfolio/SkillSection"
+import BackToTop from "../components/motion/BackToTop"
 
 
 
@@ -38,6 +39,9 @@ function Home() {
         <FooterSection />
 
       </main>
+
+      {/* Floating back-to-top button with scroll progress ring */}
+      <BackToTop />
 
     </div>
   )
