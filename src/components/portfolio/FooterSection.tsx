@@ -1,6 +1,7 @@
 import { FaGithub } from "react-icons/fa";
 import { LuLinkedin } from "react-icons/lu";
 import { MdMailOutline } from "react-icons/md";
+import Image from "next/image";
 import Logo from "../../assets/footer-logo.png";
 
 const links = [
@@ -22,7 +23,7 @@ export function FooterSection() {
     <footer className="border-t border-border bg-background">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-5 py-5 sm:flex-row sm:justify-between">
         <a href="#home" className="flex items-center gap-2 font-display font-bold">
-          <img src={Logo} alt="" className="h-16 w-auto object-cover" />
+          <Image src={Logo} alt="" width={Logo.width} height={Logo.height} className="h-16 w-auto object-cover" />
         </a>
 
         <nav className="flex flex-wrap justify-center gap-4">

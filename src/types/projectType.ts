@@ -1,5 +1,7 @@
+import type { StaticImageData } from "next/image";
+
 export interface ProjectType{
-    image: string;
+    image: StaticImageData;
     name: string;
     description: string;
     liveLink: string;

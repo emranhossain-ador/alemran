@@ -1,4 +1,7 @@
+"use client";
+
 import { User, X } from "lucide-react";
+import Image from "next/image";
 import Logo from "../../assets/logo1.png"
 import { CiMenuFries } from "react-icons/ci";
 import { useState } from "react";
@@ -20,7 +23,7 @@ const Navbar = () => {
         <header className="fixed inset-x-0 top-0 z-50 transition-all border-b border-border bg-background/80 backdrop-blur-lg">
             <nav className="relative mx-auto flex max-w-6xl items-center justify-between px-5 py-.5">
                 <a href="#" className="flex items-center gap-2 font-display text-lg font-bold">
-                    <img src={Logo} alt="logo" className="h-14 w-auto object-cover" />
+                    <Image src={Logo} alt="logo" width={Logo.width} height={Logo.height} className="h-14 w-auto object-cover" />
                 </a>
 
                 {/* NavMenu Link */}

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ProjectType } from "../../types/projectType";
 
 interface ProjectProps{
@@ -11,7 +12,7 @@ const ProjectCard = ({project}:ProjectProps) => {
     return (
         <article className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all hover:shadow-md shadow-primary/40" >
             <div className="relative flex h-44 items-center justify-center bg-linear-to-br from-primary/25 to-accent/25">
-                <img src={image} alt={name} className="w-full h-full " />
+                <Image src={image} alt={name} width={image.width} height={image.height} className="w-full h-full " />
             </div>
             
             <div className="flex flex-1 flex-col p-6">

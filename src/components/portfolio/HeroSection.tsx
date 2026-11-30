@@ -1,4 +1,5 @@
 
+import Image from "next/image";
 import myImage from "../../assets/my-image.png"
 
 const social = [
@@ -69,7 +70,7 @@ const HeroSection = () => {
                     <div className="relative aspect-4/5 w-full max-w-105">
                         <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-2xl border border-border"></div>
                         <div className="group relative h-full w-full overflow-hidden rounded-2xl border border-border bg-card">
-                            <img src={myImage} alt="Portrait of the full-stack web developer" width="1024" height="1280" className="h-full w-full scale-105 object-cover grayscale transition-all duration-1000 group-hover:scale-100 group-hover:grayscale-0" />
+                            <Image src={myImage} alt="Portrait of the full-stack web developer" width={myImage.width} height={myImage.height} priority className="h-full w-full scale-105 object-cover grayscale transition-all duration-1000 group-hover:scale-100 group-hover:grayscale-0" />
                             <div className="absolute inset-0 bg-linear-to-t from-background via-transparent to-transparent opacity-60"></div>
                             <div className="absolute inset-x-6 bottom-6">
                                 <div className="flex items-center gap-4 rounded-xl border border-border bg-background/50 p-4 backdrop-blur-xl">
