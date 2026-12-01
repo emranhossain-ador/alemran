@@ -1,9 +1,13 @@
+"use client";
+
 import { FaGithub, FaWhatsapp } from "react-icons/fa";
 import SectionHeading from "../SectionHeading";
-import { Mail, MapPin, Phone, Send } from "lucide-react";
+import { Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
 import { FiLinkedin } from "react-icons/fi";
 import { LuTwitter } from "react-icons/lu";
 import Reveal from "../motion/Reveal";
+import { toast } from "react-toastify";
+import { useState } from "react";
 
 const details = [
     { icon: Mail, label: "Email", value: 'emranhossain.ador@gmail.com', href: `mailto:emranhossain.ador@gmail.com` },
@@ -21,6 +25,56 @@ const socials = [
 const field = "w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none transition-all duration-300 focus:border-primary focus:shadow-[0_0_0_4px_color-mix(in_oklab,var(--primary)_18%,transparent)]";
 
 const ContactSection = () => {
+    const [isLoading, setIsLoading] = useState(false);
+
+
+    const handleSubmit = async (
+        e: React.FormEvent<HTMLFormElement>
+    ) => {
+        e.preventDefault();
+
+        const form = e.currentTarget;
+        const formData = new FormData(form);
+
+        const data = {
+            name: formData.get("name"),
+            email: formData.get("email"),
+            subject: formData.get("subject"),
+            message: formData.get("message"),
+        };
+
+        setIsLoading(true);
+
+        try {
+            const res = await fetch("/api/contact", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(data),
+            });
+
+            const result = await res.json();
+
+            if (!res.ok) {
+                throw new Error(result.message);
+            }
+
+            toast.success("Message sent successfully!");
+            form.reset();
+
+        } catch (error) {
+            toast.error(
+                error instanceof Error
+                    ? error.message
+                    : "Something went wrong!"
+            );
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+
     return (
         <section id="contact" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24">
             <SectionHeading
@@ -94,32 +148,45 @@ const ContactSection = () => {
 
                 {/* Right Form */}
                 <Reveal direction="right" delay={120} className="h-full">
-                    <form className="h-full rounded-3xl border border-border bg-card p-7 md:p-9">
+                    <form onSubmit={handleSubmit} className="h-full rounded-3xl border border-border bg-card p-7 md:p-9">
                         <h3 className="font-display text-2xl font-bold">Send a Message</h3>
 
                         <div className="mt-6 grid gap-4 sm:grid-cols-2">
                             <div>
                                 <label className="text-sm font-medium">Name</label>
-                                <input required placeholder="Your Name" className={`mt-1.5 ${field}`} />
+                                <input required placeholder="Your Name" name="name" className={`mt-1.5 ${field}`} />
                             </div>
                             <div>
                                 <label className="text-sm font-medium">Email</label>
-                                <input required placeholder="your.email@example.com" className={`mt-1.5 ${field}`} />
+                                <input required placeholder="your.email@example.com" name="email" className={`mt-1.5 ${field}`} />
                             </div>
                         </div>
 
                         <div className="mt-4">
                             <label className="text-sm font-medium">Subject</label>
-                            <input placeholder="Subject"
-                                className={`mt-1.5 ${field}`} />
+                            <input placeholder="Subject" name="subject" className={`mt-1.5 ${field}`} />
                         </div>
 
                         <div className="mt-4">
                             <label className="text-sm font-medium">Message</label>
-                            <textarea required rows={5} placeholder="Your message..." className={`mt-1.5 resize-none ${field}`} />
+                            <textarea required rows={5} placeholder="Your message..." name="message" className={`mt-1.5 resize-none ${field}`} />
                         </div>
-                        <button type="submit" className="group mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 font-semibold text-primary-foreground cursor-pointer shadow-lg shadow-primary/25 transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-xl hover:shadow-primary/35 active:scale-[0.98]">
-                            <Send className="transition-transform duration-300 group-hover:rotate-12" /> Send Message
+                        <button
+                            type="submit"
+                            disabled={isLoading}
+                            className="group mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 font-semibold text-primary-foreground cursor-pointer shadow-lg shadow-primary/25 transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-xl hover:shadow-primary/35 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0 disabled:hover:scale-100"
+                        >
+                            {isLoading ? (
+                                <>
+                                    <Loader2 className="h-5 w-5 animate-spin" />
+                                    Sending Message...
+                                </>
+                            ) : (
+                                <>
+                                    <Send className="h-5 w-5 transition-transform duration-300 group-hover:rotate-12" />
+                                    Send Message
+                                </>
+                            )}
                         </button>
 
                     </form>
