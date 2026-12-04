@@ -1,4 +1,4 @@
-import type { ProjectType } from "../types/projectType";
+import type { ProjectType, ProjectCategory } from "../types/projectType";
 import offerZone from "../assets/project-images/offerzone.png";
 import shebaZone from "../assets/project-images/sheba-zone.png";
 import devstack from "../assets/project-images/devstack.png";
@@ -13,13 +13,10 @@ export const projectInfo: ProjectType[] = [
             "A modern, fully responsive e-commerce platform built with PHP, Laravel, Livewire, Alpine.js, and Tailwind CSS, featuring a clean UI and optimized mobile experience.",
         liveLink: "https://offerzonebd.com",
         githubLink: "https://github.com/emranhossain-ador/offerzonebd",
-        tags: [
-            "PHP",
-            "Laravel",
-            "Livewire",
-            "Alpine.js",
-            "Tailwind CSS",
-        ],
+        tags: ["PHP", "Laravel", "Livewire", "Alpine.js", "Tailwind CSS"],
+        category: "E-commerce",
+        featured: true,
+        year: "2026",
     },
     {
         image: shebaZone,
@@ -28,27 +25,20 @@ export const projectInfo: ProjectType[] = [
             "A modern, fully responsive e-commerce platform built with PHP, Laravel, Livewire, Alpine.js, and Tailwind CSS, featuring a clean UI and optimized mobile experience.",
         liveLink: "https://sheba.phplime.com/",
         githubLink: "",
-        tags: [
-            "PHP",
-            "Laravel",
-            "Livewire",
-            "Alpine.js",
-            "Tailwind CSS",
-        ],
+        tags: ["PHP", "Laravel", "Livewire", "Alpine.js", "Tailwind CSS"],
+        category: "E-commerce",
+        year: "2025",
     },
     {
         image: devstack,
         name: "Devstack",
         description:
-            "A modern, fully responsive dev stack sharing platform built with React, TypeScript, Tailwind CSS, and daisyui, featuring server-side rendering, API routes, and a clean, professional UI.",
+            "A modern, fully responsive dev stack sharing platform built with React, TypeScript, Tailwind CSS, and daisyUI, featuring server-side rendering, API routes, and a clean, professional UI.",
         liveLink: "https://devstack-liard.vercel.app/",
         githubLink: "https://github.com/emranhossain-ador/devstack",
-        tags: [
-            "React",
-            "TypeScript",
-            "Tailwind CSS",
-            "DaisyUI",
-        ],
+        tags: ["React", "TypeScript", "Tailwind CSS", "DaisyUI"],
+        category: "Frontend",
+        year: "2026",
     },
     {
         image: upliftly,
@@ -69,6 +59,9 @@ export const projectInfo: ProjectType[] = [
             "Express.js",
             "MongoDB",
         ],
+        category: "Full Stack",
+        featured: true,
+        year: "2026",
     },
     {
         image: rentivo,
@@ -93,6 +86,17 @@ export const projectInfo: ProjectType[] = [
             "Git",
             "GitHub",
         ],
-    }
-
+        category: "Full Stack",
+        featured: true,
+        year: "2026",
+    },
 ];
+
+/** Unique categories in display order, derived from the data. */
+export const projectCategories: ProjectCategory[] = [
+    "Full Stack",
+    "E-commerce",
+    "Frontend",
+];
+
+export const featuredProjects = projectInfo.filter((project) => project.featured);
